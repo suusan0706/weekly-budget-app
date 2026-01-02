@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>週予算管理</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px;
+    }
+    #total, #remain {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    #last, #history {
+      white-space: pre-line;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .history-item {
+      border-bottom: 1px solid #ddd;
+      padding: 6px 0;
+    }
+    .history-item.canceled {
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+<h1>今週のお小遣い</h1>
+
+<div id="limit"></div>
+<div id="total"></div>
+<div id="remain"></div>
+<div id="last"></div>
+
+<input id="amount" type="number" placeholder="使った金額">
+<br><br>
+<button id="add">追加</button>
+<button id="undo">取り消し</button>
+
+<hr>
+
+<button id="openSettings">設定</button>
+<div id="settings" style="display:none;">
+  月上限：
+  <input id="monthLimitInput" type="number">
+  <button id="saveSettings">保存</button>
+</div>
+
+<hr>
+
+<button id="toggleHistory">履歴を見る</button>
+<div id="history" style="display:none;"></div>
+
+<script type="module" src="./dist/main.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+
+</body>
+</html>
